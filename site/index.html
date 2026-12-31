@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSC 411: Intermediate Machine Learning</title>
+<meta name="description" content="Selected samples from CSC 411: Intermediate Machine Learning at San Francisco State University.">
+<style>
+:root { --paper:#fbfbf9; --ink:#2d3142; --muted:#4f5d75; --rule:#e3e0d6; --accent:#bf4520; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.075rem/1.62 'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif; }
+.masthead { padding:1.25rem 1.5rem; font:500 .78rem system-ui,sans-serif; letter-spacing:.09em; text-transform:uppercase; }
+.masthead a { color:var(--muted); text-decoration:none; } .masthead a:hover { color:var(--accent); }
+.page { max-width:40rem; margin:0 auto; padding:1rem 1.5rem 6rem; }
+h1 { font:400 2.6rem/1.12 'Instrument Serif','Iowan Old Style',Georgia,serif; letter-spacing:-.01em; margin:1.5rem 0 .5rem; }
+h2 { font:400 1.6rem/1.2 'Instrument Serif','Iowan Old Style',Georgia,serif; margin:2.4rem 0 .6rem; }
+p.lede { font-size:1.2rem; color:var(--muted); }
+p { color:var(--muted); }
+ul { list-style:none; padding:0; margin:1rem 0; }
+li { margin:.55rem 0; }
+li a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:.18em; }
+li a:hover { color:var(--accent); }
+.small { font-size:.95rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="masthead"><a href="https://vb4r.com/">Victoria Barnett</a> · CSC 411</header>
+<main class="page">
+<h1>Intermediate Machine Learning</h1>
+<p class="lede">Selected samples from CSC 411, a course I designed and teach at San Francisco State University for students from biology, biochemistry and chemistry. No calculus, linear algebra or machine learning is assumed.</p>
+<p>Every number in these notes is named, and the interactive pages run in the browser with nothing to install.</p>
+
+<h2>Interactive, in the browser</h2>
+<ul>
+<li><a href="notebooks/encoder.html">One encoder block, small enough to read</a> — seven positions through a whole pre-norm encoder block, step by step. Change a weight and watch what moves.</li>
+<li><a href="notebooks/one-head.html">One attention head, by hand</a> — four words, one head: scores, shares and the mix of values.</li>
+</ul>
+<p class="small"><a href="notebooks/index.html">Both notebooks, with notes</a></p>
+
+<h2>Sample pages: attention and the encoder block</h2>
+<p>From the book I am writing for the course: the transformer encoder built one idea at a time, with the source sentence, the runnable cell and the number it claims.</p>
+<ol>
+      <li><a href="pages/queries-keys-values.html">Three roles</a></li>
+      <li><a href="pages/scaled-dot-product.html">Scaled dot product</a></li>
+      <li><a href="pages/softmax.html">Softmax</a></li>
+      <li><a href="pages/attention.html">A weighted average of every value</a></li>
+      <li><a href="pages/attention-heads.html">Several heads</a></li>
+      <li><a href="pages/code-one-head.html">One head</a></li>
+      <li><a href="pages/residual-connection.html">The derivative of a residual block</a></li>
+      <li><a href="pages/layer-norm.html">The statistics of one row</a></li>
+      <li><a href="pages/feedforward-network.html">The feed-forward network</a></li>
+      <li><a href="pages/encoder-block.html">The block that returns its own shape</a></li>
+      <li><a href="pages/code-layernorm-residual.html">Layer norm inside the residual path</a></li>
+      <li><a href="pages/motif-order-task.html">The motif order task</a></li>
+      <li><a href="pages/attention-map-and-ablation.html">The map proposes; the ablation decides</a></li>
+</ol>
+
+<h2>Handout</h2>
+<ul>
+<li><a href="assets/architecture-day.pdf">Architecture day handout (PDF)</a></li>
+</ul>
+
+<h2>Elsewhere</h2>
+<ul>
+<li><a href="https://vb4r.com/">vb4r.com</a> — writing and course announcements</li>
+<li><a href="https://github.com/victoria-riley-barnett/intermediate-ml">github.com/victoria-riley-barnett/intermediate-ml</a></li>
+</ul>
+</main>
+</body>
+</html>

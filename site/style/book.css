@@ -1,0 +1,423 @@
+/* CSC 411 book. White page, near-black text, one blue for links.
+   Text column with a right margin for notes; plates and figures span both. */
+
+:root {
+  --bg: #fff;
+  --ink: #161616;
+  --grey: #6b6b6b;
+  --faint: #9a9a9a;
+  --rule: #e6e6e6;
+  --wash: #f5f5f5;
+  --link: #0b5cd5;
+  --measure: 40.5rem;
+  --margin: 15rem;
+  --gap: 2.5rem;
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616;
+    --ink: #e8e8e8;
+    --grey: #a0a0a0;
+    --faint: #7c7c7c;
+    --rule: #2e2e2e;
+    --wash: #1f1f1f;
+    --link: #7db0ff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17.5px/1.6 var(--sans);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+main, .top nav {
+  width: min(100% - 2.5rem, calc(var(--measure) + var(--gap) + var(--margin)));
+  margin-inline: auto;
+}
+
+/* ── top line ─────────────────────────────────────────────── */
+
+.top { border-bottom: 1px solid var(--rule); }
+.top nav { padding: .85rem 0; font-size: 14px; color: var(--grey); }
+.top a { color: var(--grey); text-decoration: none; }
+.top a:hover { color: var(--ink); }
+.top .sep { margin: 0 .35em; color: var(--faint); }
+
+main { padding: 3rem 0 6rem; min-width: 0; overflow-wrap: break-word; }
+main > *, .page, .page > * { min-width: 0; }
+
+/* ── links ────────────────────────────────────────────────── */
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+}
+a:hover { text-decoration-color: currentColor; }
+a.pending { color: var(--grey); text-decoration-style: dashed; text-decoration-color: var(--faint); }
+
+/* ── type ─────────────────────────────────────────────────── */
+
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  margin: 0;
+  text-align: left;
+}
+h1 { font-size: 2.4rem; letter-spacing: -.025em; }
+h2 { font-size: 1.85rem; letter-spacing: -.02em; }
+h4 { font-size: 1.15rem; margin: 2.2rem 0 .4rem; letter-spacing: -.01em; }
+h2 a { color: inherit; text-decoration: none; }
+h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+
+p { margin: 0 0 1.1rem; }
+em { font-style: italic; }
+strong { font-weight: 600; }
+
+.kind {
+  margin: .6rem 0 1.6rem;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--grey);
+  letter-spacing: .01em;
+}
+
+.gist { color: var(--grey); }
+p.gist { font-size: 1.2rem; line-height: 1.5; margin: 1rem 0 2rem; }
+
+.define { font-size: 1.25rem; line-height: 1.5; letter-spacing: -.005em; }
+
+ul, ol { margin: 0 0 1.1rem; padding-left: 1.3rem; }
+li { margin: 0 0 .3rem; padding-left: .2rem; }
+li::marker { color: var(--faint); }
+
+blockquote { margin: 0 0 1.1rem; padding-left: 1.1rem; border-left: 2px solid var(--rule); color: var(--grey); }
+blockquote p { margin: 0; }
+
+/* the row: a block of text with its margin notes */
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) minmax(0, var(--margin));
+  column-gap: var(--gap);
+  align-items: start;
+}
+.row > :first-child { grid-column: 1; min-width: 0; }
+.row > :first-child { margin-bottom: 1.1rem; }
+
+.margin {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--grey);
+  padding-top: .25rem;
+}
+.margin .sn { display: block; margin: 0 0 .75rem; }
+.margin .sn + .sn { padding-top: .75rem; border-top: 1px solid var(--rule); }
+.margin .sn:last-child { margin-bottom: 0; }
+.margin a { color: var(--grey); text-decoration-color: var(--faint); }
+.margin a:hover { color: var(--ink); }
+.margin code { font-size: .92em; background: none; padding: 0; color: var(--ink); }
+
+/* things outside a row keep to the text column */
+
+main > h1, main > .kind, main > .gist, main > .frame, main > .contents, main > .toc,
+main > .index, main > p, main > details, main > .pagefoot,
+.page > h2, .page > .kind, .page > p.quiet { max-width: var(--measure); }
+
+/* ── inline code, code blocks ─────────────────────────────── */
+
+code, pre { font-family: var(--mono); }
+code { font-size: .86em; background: var(--wash); padding: .1em .32em; border-radius: 4px; }
+pre {
+  margin: 0;
+  padding: .9rem 1.1rem;
+  background: var(--wash);
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+  tab-size: 4;
+}
+pre code { background: none; padding: 0; font-size: inherit; border-radius: 0; }
+
+.code { margin: 2rem 0; max-width: calc(var(--measure) + var(--gap) + var(--margin)); }
+.codehead { margin: 0 0 .35rem; font-size: 13px; line-height: 1.4; color: var(--grey); }
+.codehead code { background: none; padding: 0; font-size: 13px; color: var(--grey); }
+.code .codehead:not(:first-child) { margin-top: .9rem; }
+.code pre.output { background: transparent; color: var(--grey); border: 1px solid var(--rule); }
+
+/* ── tables ───────────────────────────────────────────────── */
+
+table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .45rem 1rem .45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; font-size: 14px; color: var(--grey); border-bottom-color: var(--faint); }
+table.ledger { display: block; overflow-x: auto; max-width: 100%; margin-top: 1.5rem; }
+table.ledger td, table.ledger th { white-space: nowrap; }
+
+/* ── figures ──────────────────────────────────────────────── */
+
+figure { margin: 2.2rem 0; padding: 0; max-width: calc(var(--measure) + var(--gap) + var(--margin)); }
+
+figure.plate .art {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: .75rem;
+  line-height: 0;
+  text-decoration: none;
+}
+figure.plate svg { display: block; width: 100%; height: auto; }
+
+figcaption { margin-top: .6rem; font-size: 14px; line-height: 1.45; color: var(--grey); max-width: var(--measure); }
+figcaption .eb { color: var(--faint); margin-right: .4em; }
+figcaption .ft { color: var(--ink); }
+figcaption .full { margin-left: .5em; color: var(--grey); text-decoration: none; white-space: nowrap; }
+figcaption .full::after { content: " \2197"; }
+figcaption .full:hover { color: var(--link); }
+
+figure.multiple .art {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: .9rem 1rem .5rem;
+  overflow-x: auto;
+  line-height: 0;
+}
+figure.multiple svg { display: block; max-width: none; flex: none; }
+
+/* ── chapter and home ─────────────────────────────────────── */
+
+.frame {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: .55rem 1.25rem;
+  margin: 0 0 2.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.frame dt { color: var(--grey); font-size: 13.5px; padding-top: .1rem; }
+.frame dd { margin: 0; }
+
+.contents { margin: 0 0 1rem; }
+.contents ol { list-style: none; margin: 0; padding: 0; counter-reset: c; }
+.contents li { counter-increment: c; margin: 0 0 .35rem; padding: 0; font-size: 16px; }
+.contents li::before { content: counter(c, decimal-leading-zero); color: var(--faint); font-size: 13px; margin-right: .75em; font-variant-numeric: tabular-nums; }
+
+.page { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.page > h2 { font-size: 1.45rem; }
+.glue { color: var(--ink); }
+.quiet { color: var(--grey); }
+
+.toc, .index { list-style: none; margin: 2.5rem 0 0; padding: 0; }
+.toc li { margin: 0 0 1.35rem; padding: 0; }
+.toc li a { font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.toc li a:hover { color: var(--link); }
+.toc .gist { display: block; font-size: 15.5px; line-height: 1.45; margin-top: .15rem; }
+.index li { margin: 0 0 .4rem; padding: 0; }
+.index .kind { margin: 0 0 0 .6em; display: inline; font-size: 13px; }
+
+/* ── page foot ────────────────────────────────────────────── */
+
+.pagefoot { margin-top: 4.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 15px; color: var(--grey); }
+.pagefoot p { margin: 0 0 .5rem; }
+.pagefoot a { color: var(--grey); text-decoration-color: var(--faint); }
+.pagefoot a:hover { color: var(--link); }
+.prov { margin-top: .75rem; }
+.prov summary { cursor: pointer; color: var(--grey); }
+.prov ul { margin-top: .6rem; font-size: 14px; }
+.prov code { font-size: .92em; }
+
+/* ── narrow screens: notes drop below their paragraph ─────── */
+
+@media (max-width: 62rem) {
+  body { font-size: 17px; }
+  .row { display: block; }
+  .row > :first-child { margin-bottom: 1.1rem; }
+  .margin {
+    margin: -.4rem 0 1.3rem .35rem;
+    padding: .1rem 0 .1rem .9rem;
+    border-left: 2px solid var(--rule);
+  }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.55rem; }
+  main { padding-top: 2rem; }
+  .frame { grid-template-columns: 1fr; gap: .1rem; }
+  .frame dd { margin-bottom: .6rem; }
+  figure.plate .art { padding: .4rem; }
+  .page { margin-top: 3.5rem; padding-top: 2.25rem; }
+}
+
+@media print {
+  .top { display: none; }
+  .margin { break-inside: avoid; }
+}
+
+/* ── the way onward ───────────────────────────────────────── */
+/* Two steps at the foot of a page: where you came from, where you are going. The first is
+   right-aligned so the pair reads as a spread rather than a list. */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin: 3.5rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+}
+.steps .step {
+  display: block;
+  padding: .6rem .9rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+.steps .step:hover { border-color: var(--faint); background: var(--wash); }
+.steps .step small {
+  display: block;
+  color: var(--grey);
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  margin-bottom: .15rem;
+}
+.steps > :first-child { text-align: right; }
+.steps > :first-child small::before { content: "← "; }
+.steps > :last-child small::after { content: " →"; }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .steps > :first-child { text-align: left; } }
+
+/* ── the book's contents ──────────────────────────────────── */
+/* One drawer in the top bar, the same on every page: the chapters, the pages each is made of,
+   and where you are. No second place to look for the same book. */
+.top nav { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; }
+.top .crumbs { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.booknav { flex: 0 0 auto; position: relative; }
+.booknav > summary {
+  cursor: pointer; list-style: none; color: var(--grey); font-size: 14px;
+  padding: .1rem .45rem; border: 1px solid transparent; border-radius: 3px;
+}
+.booknav > summary::-webkit-details-marker { display: none; }
+.booknav > summary::before { content: "☰  "; color: var(--faint); }
+.booknav > summary:hover { color: var(--ink); border-color: var(--rule); }
+.booknav[open] > summary { color: var(--ink); border-color: var(--rule); background: var(--wash); }
+.booknav .panel {
+  position: absolute; z-index: 10; right: 0; top: calc(100% + .5rem);
+  width: min(34rem, calc(100vw - 2rem)); max-height: 76vh; overflow: auto;
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 4px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / .12);
+  padding: 1.1rem 1.3rem 1.4rem;
+  font-size: 14.5px; line-height: 1.45;
+}
+.booknav .find { margin: 0 0 1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--rule); }
+.booknav .find input {
+  width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--wash);
+  border: 1px solid var(--rule); border-radius: 3px; padding: .45rem .6rem;
+}
+.booknav .find input:focus { outline: none; border-color: var(--faint); background: var(--bg); }
+.booknav .find input::placeholder { color: var(--faint); }
+.booknav .hits { margin: .8rem 0 0; padding: 0; list-style: none; }
+.booknav .hits li { padding: .45rem 0; border-bottom: 1px solid var(--rule); }
+.booknav .hits li:last-child { border-bottom: 0; }
+.booknav .hits a { color: var(--ink); font-weight: 500; text-decoration: none; }
+.booknav .hits a:hover { color: var(--link); text-decoration: underline; }
+.booknav .hits small { color: var(--faint); font-size: 12px; margin-left: .4rem; }
+.booknav .hits p { margin: .15rem 0 0; color: var(--grey); font-size: 13px; line-height: 1.4; }
+.booknav .hits mark { background: none; color: var(--ink); font-weight: 600; }
+.booknav .hits .none { color: var(--grey); }
+.booknav .hits a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.booknav .panel > ol { margin: 0; padding: 0; list-style: none; }
+.booknav .panel > ol > li { margin: 0 0 .7rem; }
+.booknav .panel > ol > li > a { font-weight: 500; color: var(--ink); }
+.booknav .panel ol ol { margin: .25rem 0 0; padding: 0 0 0 1rem; list-style: none;
+  border-left: 1px solid var(--rule); }
+.booknav .panel ol ol li { margin: 0; padding: .06rem 0; }
+.booknav a { color: var(--grey); text-decoration: none; }
+.booknav a:hover { color: var(--link); text-decoration: underline; }
+.booknav .here > a::after { content: "\2009·\2009 the chapter you are in"; color: var(--faint); font-weight: 400; font-size: 12px; }
+.booknav a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+.booknav a[aria-current="page"]::after { content: " you are here"; color: var(--faint); font-weight: 400; font-size: 12px; }
+
+/* a page that is planned rather than written: it still says what it will be */
+.planned { color: var(--grey); border-left: 2px solid var(--rule); padding-left: .9rem; margin: 1rem 0 1.2rem; }
+
+/* chapter lists: how much of the chapter exists, and which items are still planned */
+.toc .n, .contents .n { color: var(--faint); font-size: 12.5px; margin-left: .5rem; }
+.toc .n.planned, .contents .planned { color: var(--faint); font-style: italic; }
+.toc li { position: relative; }
+.page.planned-page { opacity: .85; }
+.page.planned-page h2 { font-size: 1.15em; }
+
+/* a chapter's two lines: the moment it belongs to, and what the lab builds */
+.sit { margin: .35rem 0 0; color: var(--grey); font-size: 15px; }
+.sit span { color: var(--faint); font-size: 12.5px; margin-right: .55rem; letter-spacing: .02em; }
+.toc .era { display: block; color: var(--faint); font-size: 13px; margin-top: .1rem; }
+
+/* ── editing where you read ───────────────────────────────── */
+/* A selection raises one small bar. Nothing is written here: it asks the preview server, and
+   the page reloads when the build behind it moves. */
+.regen {
+  position: absolute; z-index: 60; display: flex; align-items: center; gap: .4rem;
+  padding: .35rem .45rem; background: var(--bg); border: 1px solid var(--faint);
+  border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / .14); font: 13px var(--sans);
+}
+.regen .what { color: var(--grey); white-space: nowrap; }
+.regen .say { width: 22rem; max-width: 40vw; font: inherit; color: var(--ink); background: var(--wash);
+  border: 1px solid var(--rule); border-radius: 3px; padding: .25rem .4rem; }
+.regen .say:focus { outline: none; border-color: var(--faint); background: var(--bg); }
+.regen button { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule);
+  border-radius: 3px; padding: .2rem .5rem; cursor: pointer; }
+.regen button.go { border-color: var(--link); color: var(--link); }
+.regen button:hover { background: var(--wash); }
+.regen-toast {
+  position: fixed; z-index: 61; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+  background: var(--ink); color: var(--bg); font: 13px var(--sans); padding: .45rem .8rem;
+  border-radius: 3px; box-shadow: 0 6px 20px rgb(0 0 0 / .25);
+}
+main [data-b]:hover { outline: 1px dashed color-mix(in srgb, var(--faint) 55%, transparent); outline-offset: 4px; }
+/* a lone step spans the row rather than sitting in half of it */
+.steps > span:empty { display: none; }
+.steps a:only-of-type { grid-column: 1 / -1; text-align: left; }
+.steps a:only-of-type small::before { content: ""; }
+
+/* the lead paragraph: the definition, set as the first paragraph, not as a caption above one */
+.lead { font-size: 1.09em; line-height: 1.55; color: var(--ink); }
+.page > .lead, main > .lead { margin-top: .2rem; }
+
+/* three orders: part, chapter, page */
+.toc .part { font: 500 12.5px var(--sans); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--faint); margin: 2.2rem 0 .5rem; padding-bottom: .35rem; border-bottom: 1px solid var(--rule); }
+.toc .part:first-child { margin-top: 1rem; }
+.booknav .contents > li.part { margin: .9rem 0 .35rem; }
+.booknav .contents > li.part span { font: 500 11.5px var(--sans); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--faint); }
+.booknav .contents > li.part:first-child { margin-top: 0; }
+
+/* the outline's numbering: 1. chapter, a. page */
+.toc .no, .booknav .no { color: var(--faint); font: 400 12.5px var(--mono); font-variant-numeric: tabular-nums;
+  margin-right: .4rem; }
+.toc li { margin-bottom: 1.5rem; }
+.booknav .contents .no { margin-right: .35rem; }

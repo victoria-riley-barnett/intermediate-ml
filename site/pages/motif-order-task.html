@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The motif order task · CSC 411 sample</title>
+<link rel="stylesheet" href="../figures/fonts/fonts.css">
+<link rel="stylesheet" href="../style/book.css">
+</head><body>
+<header class="top"><nav><span class="crumbs"><a href="../index.html">CSC 411</a> <span class="sep">/</span> sample</span></nav></header>
+<main>
+<h1>The motif order task</h1>
+<p class="kind">experiment · <code>(48, 20) → ()</code></p>
+<div class="blk-w" data-b="motif-order-task:0"><div class="row"><p class="lead">Nothing about which rows are present distinguishes them; only their order does.</p></div></div>
+<div class="row"><p data-b="motif-order-task:1">The alphabet is the twenty residues, ids 0–19. Two triples are held back from the filler: <code>WWW</code> and <code>CCC</code>.</p></div>
+<div class="row"><p data-b="motif-order-task:2">The label is 1 when <code>WWW</code> comes first and 0 when <code>CCC</code> does, and the two are generated in equal numbers.</p></div>
+<div class="row"><p data-b="motif-order-task:3">Take any positive string and exchange its two motifs: same 3 rows of <code>W</code>, same 3 rows of <code>C</code>, same 42 filler rows, opposite answer.</p></div>
+<div class="row"><p data-b="motif-order-task:4">In all three, no computation puts position 5 and position 40 into the same operation; the relationship between them has to be reconstructed indirectly or not at all.</p></div>
+<footer class="pagefoot">
+<p>Appears in positions.</p>
+<p>See also long-range dependencies, three reductions, position vectors.</p>
+<p>Linked from the cell state carried forward, <a href="attention-map-and-ablation.html">the map proposes; the ablation decides</a>.</p>
+<details class="prov"><summary>Sources (3)</summary><ul><li><code>extract/09-positions/author/411__week10_sequence_limit__lab.md</code> § 1. A task that is only about order</li><li><code>extract/09-positions/author/411__week10_sequence_limit__lecture.md</code> § A controlled toy</li><li><code>extract/09-positions/author/411__week10_sequence_limit__lab.md</code> § 7. What the three share</li></ul></details>
+</footer>
+<nav class="steps" aria-label="reading"><a class="step" href="code-layernorm-residual.html"><small>Previous</small>Layer norm inside the residual path</a><a class="step" href="attention-map-and-ablation.html"><small>Next</small>The map proposes; the ablation decides</a></nav></main>
+</body></html>

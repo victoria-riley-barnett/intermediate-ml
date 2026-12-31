@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Layer norm inside the residual path · CSC 411 sample</title>
+<link rel="stylesheet" href="../figures/fonts/fonts.css">
+<link rel="stylesheet" href="../style/book.css">
+</head><body>
+<header class="top"><nav><span class="crumbs"><a href="../index.html">CSC 411</a> <span class="sep">/</span> sample</span></nav></header>
+<main>
+<h1>Layer norm inside the residual path</h1>
+<p class="kind">code · <code>(n, d) → (n, d)</code></p>
+<div class="row"><p data-b="code-layernorm-residual:0">Each row of the <code>(48, 32)</code> matrix is one position's state, so the statistics are taken across the thirty-two features of that row: subtract the row mean, divide by the row standard deviation, then apply a learned scale and shift, both vectors of length thirty-two.</p></div>
+<div class="blk-w" data-b="code-layernorm-residual:1"><div class="code"><p class="codehead"><code>12-encoder/layernorm_residual.py</code></p><pre><code># Layer norm and a residual add, written the way SmolML writes things: plain
+# Python, no libraries. This one is ours; SmolML has no layer norm.
+import math, sys
+sys.path.insert(0, &quot;..&quot;)
+from value import Value
+
+def layer_norm(row, gamma, beta, eps=1e-5):
+    d = len(row)
+    mu = sum(row) / d                                  # one number per row
+    var = sum((x - mu) ** 2 for x in row) / d          # population variance
+    sigma = math.sqrt(var + eps)
+    return [g * (x - mu) / sigma + b for x, g, b in zip(row, gamma, beta)]
+
+row = [-1.5, 2.0, -1.0, 3.5, 0.0, 1.0, 2.0, 1.0]
+out = layer_norm(row, [1.0] * 8, [0.0] * 8)
+print(&quot;mean&quot;, round(sum(out) / 8, 4) + 0.0, &quot;var&quot;, round(sum(v * v for v in out) / 8, 4))
+
+def input_gradient(residual, depth=10, slope=0.1):
+    x = Value(1.0)
+    h = x
+    for _ in range(depth):
+        f = h * slope                      # a weak branch F(h) = 0.1 * h
+        h = h + f if residual else f       # y = h + F(h)   or   y = F(h)
+    h.backward()
+    return x.grad
+
+print(&quot;plain stack,    d output / d input =&quot;, input_gradient(False))
+print(&quot;residual stack, d output / d input =&quot;, round(input_gradient(True), 4))</code></pre><p class="codehead">prints</p><pre class="output"><code>mean 0.0 var 1.0
+plain stack,    d output / d input = 1.0000000000000006e-10
+residual stack, d output / d input = 2.5937</code></pre></div></div>
+<div class="row"><p data-b="code-layernorm-residual:2">The gradient arrives undiminished, and <code>F</code> only has to learn a correction to the identity rather than a full re-encoding of the representation.</p></div>
+<div class="row"><p data-b="code-layernorm-residual:3"></p><aside class="margin"><div class="sn">the block that carries both is <a href="encoder-block.html">the block that returns its own shape</a></div></aside></div>
+<footer class="pagefoot">
+<p>Appears in architectures.</p>
+<p>See also <a href="layer-norm.html">the statistics of one row</a>, <a href="residual-connection.html">the derivative of a residual block</a>, <a href="encoder-block.html">the block that returns its own shape</a>.</p>
+<details class="prov"><summary>Sources (1)</summary><ul><li><code>extract/10-architectures/author/411__week12_encoder__lecture.md</code> § Three things attention cannot do alone</li></ul></details>
+</footer>
+<nav class="steps" aria-label="reading"><a class="step" href="encoder-block.html"><small>Previous</small>The block that returns its own shape</a><a class="step" href="motif-order-task.html"><small>Next</small>The motif order task</a></nav></main>
+</body></html>
