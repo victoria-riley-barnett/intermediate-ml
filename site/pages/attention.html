@@ -3,18 +3,18 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>A weighted average over positions · CSC 411</title>
+<title>Attention as a weighted average · CSC 411</title>
 <link rel="stylesheet" href="../figures/fonts/fonts.css">
 <link rel="stylesheet" href="../style/book.css">
 </head><body>
 <header class="top"><nav><span class="crumbs"><a href="../index.html">CSC 411</a> <span class="sep">/</span> architectures</span></nav></header>
 <main>
-<h1>A weighted average over positions</h1>
+<h1>Attention as a weighted average</h1>
 <p class="kind">concept · <code>(n, d) → (n, n) → (n, d)</code></p>
 <div class="blk-w" data-b="attention:0"><div class="row"><p class="lead">Each residue's output is a weighted average of all the value rows, using its own row of weights</p></div></div>
 <div class="row"><p data-b="attention:1">A score is a dot product: multiply matching features and add them up.</p></div>
 <div class="row"><p data-b="attention:2">Divide by <code class="math">sqrtd_k</code> so the scores do not grow just because there are more features.</p></div>
-<div class="row"><p data-b="attention:3">Scale, then turn scores into shares must run <strong>across keys</strong>, separately for each query row; in PyTorch that is <code>dim=-1</code>, the last axis.</p></div>
+<div class="row"><p data-b="attention:3">Softmax over keys must run <strong>across keys</strong>, separately for each query row; in PyTorch that is <code>dim=-1</code>, the last axis.</p></div>
 <div class="row"><p data-b="attention:4">shape <code>(3, 3)</code>; first row about <code>[-0.271, 0.334, -0.104]</code></p></div>
 <div class="row"><p data-b="attention:5">Attention weight is not contribution: values pass through a projection and the head output through another, so a large weight on a vector that the readout discards contributes little, and a small one can matter.</p></div>
 <div class="row"><p data-b="attention:6"></p><aside class="margin"><div class="sn">Q, K and V are <a href="queries-keys-values.html">three roles</a>; the division is <a href="scaled-dot-product.html">scaled dot product</a>; several heads are <a href="attention-heads.html">several heads</a>; the row sums come from <a href="softmax.html">softmax</a></div></aside></div>
@@ -22,7 +22,7 @@
 <p>Appears in positions, architectures.</p>
 <p>See also <a href="queries-keys-values.html">three roles</a>, <a href="scaled-dot-product.html">scaled dot product</a>, <a href="attention-heads.html">several heads</a>, <a href="softmax.html">softmax</a>.</p>
 <p>Linked from every row adds a mechanism, <a href="encoder-block.html">the block that returns its own shape</a>, <a href="attention-map-and-ablation.html">the map proposes; the ablation decides</a>.</p>
-<details class="prov"><summary>Sources (4)</summary><ul><li><code>extract/10-architectures/author/411__week12_encoder__lab.md</code> § 5 · Mix the values</li><li><code>extract/10-architectures/author/411__week12_encoder__lab.md</code> § 3 · Every query meets every key</li><li><code>extract/10-architectures/author/411__week12_encoder__lab.md</code> § 4 · Scale, then turn scores into shares</li><li><code>extract/10-architectures/author/411__week12_encoder__lecture.md</code> § Reading the map</li></ul></details>
+<details class="prov"><summary>Sources (4)</summary><ul><li><code>extract/10-architectures/author/411__week12_encoder__lab.md</code> § 5 · Mix the values</li><li><code>extract/10-architectures/author/411__week12_encoder__lab.md</code> § 3 · Every query meets every key</li><li><code>extract/10-architectures/author/411__week12_encoder__lab.md</code> § 4 · Softmax over keys</li><li><code>extract/10-architectures/author/411__week12_encoder__lecture.md</code> § Attention maps and ablation</li></ul></details>
 </footer>
-<nav class="steps" aria-label="reading"><a class="step" href="softmax.html"><small>Previous</small>Scale, then turn scores into shares</a><a class="step" href="attention-heads.html"><small>Next</small>Several comparisons at once</a></nav></main>
+<nav class="steps" aria-label="reading"><a class="step" href="softmax.html"><small>Previous</small>Softmax over keys</a><a class="step" href="attention-heads.html"><small>Next</small>Multi-head attention</a></nav></main>
 </body></html>

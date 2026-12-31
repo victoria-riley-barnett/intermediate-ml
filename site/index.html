@@ -40,21 +40,23 @@ li a:hover { color:var(--accent); }
 
 <h2>Reference pages</h2>
 <p>From tensors to the transformer encoder: what each piece represents, how it transforms what it receives, and the evidence that it works. Let every position consult every other, with shares computed from the content itself.</p>
+<!-- Only these 13 pages are public. Place new pages in site/pages/ and this list together; keep everything else out of the repo until ready. -->
 <ol>
       <li><a href="pages/queries-keys-values.html">Queries, keys, and values</a></li>
-      <li><a href="pages/scaled-dot-product.html">Similarity as a dot product</a></li>
-      <li><a href="pages/softmax.html">Scale, then turn scores into shares</a></li>
-      <li><a href="pages/attention.html">A weighted average over positions</a></li>
-      <li><a href="pages/attention-heads.html">Several comparisons at once</a></li>
-      <li><a href="pages/code-one-head.html">The whole head as one function</a></li>
-      <li><a href="pages/residual-connection.html">A residual connection</a></li>
-      <li><a href="pages/layer-norm.html">Normalisation pins the scale at every block</a></li>
+      <li><a href="pages/scaled-dot-product.html">Scaled dot-product attention</a></li>
+      <li><a href="pages/softmax.html">Softmax over keys</a></li>
+      <li><a href="pages/attention.html">Attention as a weighted average</a></li>
+      <li><a href="pages/attention-heads.html">Multi-head attention</a></li>
+      <li><a href="pages/code-one-head.html">Single-head attention in code</a></li>
+      <li><a href="pages/residual-connection.html">Residual connections</a></li>
+      <li><a href="pages/layer-norm.html">Layer normalization</a></li>
       <li><a href="pages/feedforward-network.html">The feed-forward network</a></li>
-      <li><a href="pages/encoder-block.html">The block, and the order inside it</a></li>
-      <li><a href="pages/code-layernorm-residual.html">Layer norm and a residual add</a></li>
-      <li><a href="pages/motif-order-task.html">A task with two motifs</a></li>
-      <li><a href="pages/attention-map-and-ablation.html">Reading the map</a></li>
+      <li><a href="pages/encoder-block.html">The encoder block</a></li>
+      <li><a href="pages/code-layernorm-residual.html">Layer normalization and residual addition</a></li>
+      <li><a href="pages/motif-order-task.html">Motif-order task</a></li>
+      <li><a href="pages/attention-map-and-ablation.html">Attention maps and ablation</a></li>
 </ol>
+<p class="small">More pages are in preparation.</p>
 
 <h2>Architecture day</h2>
 <ul>

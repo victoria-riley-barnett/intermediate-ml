@@ -8,7 +8,10 @@ The full text and exercises are being prepared as a public book, which I plan to
 
 The published samples are in `site/`, served at <https://victoria-riley-barnett.github.io/intermediate-ml/>:
 - `site/notebooks/` — the attention notebooks
-- `site/pages/` — pages on attention and the encoder block
+- `site/pages/` — the 13 public reference pages
 - `site/assets/architecture-day.pdf` — the architecture day handout
+
+## Placeholder for future pages
+Only the pages listed in `site/index.html` are public. Everything else stays out of this repository until it is ready. When a page is ready, copy it into `site/pages/`, add it to the list in `site/index.html`, and add it here.
 
 Course announcements and other writing: <https://vb4r.com/>

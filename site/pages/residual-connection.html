@@ -3,15 +3,15 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>A residual connection · CSC 411</title>
+<title>Residual connections · CSC 411</title>
 <link rel="stylesheet" href="../figures/fonts/fonts.css">
 <link rel="stylesheet" href="../style/book.css">
 </head><body>
 <header class="top"><nav><span class="crumbs"><a href="../index.html">CSC 411</a> <span class="sep">/</span> architectures</span></nav></header>
 <main>
-<h1>A residual connection</h1>
+<h1>Residual connections</h1>
 <p class="kind">equation · <code>(n, d) → (n, d)</code></p>
-<div class="blk-w" data-b="residual-connection:0"><div class="row"><p class="lead">A residual connection changes the block to <code>y = x + F(x)</code>.</p></div></div>
+<div class="blk-w" data-b="residual-connection:0"><div class="row"><p class="lead">Residual connections changes the block to <code>y = x + F(x)</code>.</p></div></div>
 <div class="blk-w" data-b="residual-connection:1"><figure class="plate" id="fig-eq-residual"><a class="art" href="../figures/eq-residual.html" title="Open full size"><svg class="plate" focusable="false" viewBox="0 0 1280 752" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="eq-residual--eq-residual-title eq-residual--eq-residual-desc">
         <title id="eq-residual--eq-residual-title">The residual connection's derivative</title>
         <desc id="eq-residual--eq-residual-desc">The derivative through a residual connection. The block's output is x₂ = x + F(x); differentiating with respect to the input gives dx₂/dx = 1 + dF/dx. The bypass contributes the constant 1 at every input; the branch contributes its own derivative. Worked instance: one scalar input and a constructed branch F(x) = x³ − 3x, so dF/dx = 3x² − 3, at three inputs. At x = 0 the branch's derivative is −3, so 1 + (−3) = −2: the sum is negative, and the plotted curve of dF/dx against x passes below zero. At x = 1 the branch's derivative is 0, so 1 + (0) = 1: the identity is the whole result. At x = 4 the branch's derivative is 45, so 1 + (45) = 46: the branch's term is 45 of the 46. The block's own output x + F(x) is 0, −1, 56 at those three inputs. In every row the identity adds the same 1 and cannot shrink, but it does not bound the sum: a branch slope below −1 puts the block's derivative below zero. In the symbol table, the three values in each example cell follow the table's row order, x = 0, 1, 4. This is one scalar toy, not a trained sublayer, and it says nothing about where a norm sits inside the branch.</desc>
@@ -100,5 +100,5 @@
 <p>Linked from every row adds a mechanism, <a href="encoder-block.html">the block that returns its own shape</a>, <a href="layer-norm.html">the statistics of one row</a>.</p>
 <details class="prov"><summary>Sources (1)</summary><ul><li><code>extract/10-architectures/author/411__week12_encoder__lecture.md</code> § Three things attention cannot do alone</li></ul></details>
 </footer>
-<nav class="steps" aria-label="reading"><a class="step" href="code-one-head.html"><small>Previous</small>The whole head as one function</a><a class="step" href="layer-norm.html"><small>Next</small>Normalisation pins the scale at every block</a></nav></main>
+<nav class="steps" aria-label="reading"><a class="step" href="code-one-head.html"><small>Previous</small>Single-head attention in code</a><a class="step" href="layer-norm.html"><small>Next</small>Layer normalization</a></nav></main>
 </body></html>

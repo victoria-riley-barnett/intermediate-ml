@@ -3,16 +3,16 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Layer norm and a residual add · CSC 411</title>
+<title>Layer normalization and residual addition · CSC 411</title>
 <link rel="stylesheet" href="../figures/fonts/fonts.css">
 <link rel="stylesheet" href="../style/book.css">
 </head><body>
 <header class="top"><nav><span class="crumbs"><a href="../index.html">CSC 411</a> <span class="sep">/</span> architectures</span></nav></header>
 <main>
-<h1>Layer norm and a residual add</h1>
+<h1>Layer normalization and residual addition</h1>
 <p class="kind">code · <code>(n, d) → (n, d)</code></p>
 <div class="row"><p data-b="code-layernorm-residual:0">Each row of the <code>(48, 32)</code> matrix is one position's state, so the statistics are taken across the thirty-two features of that row: subtract the row mean, divide by the row standard deviation, then apply a learned scale and shift, both vectors of length thirty-two.</p></div>
-<div class="blk-w" data-b="code-layernorm-residual:1"><div class="code"><p class="codehead"><code>12-encoder/layernorm_residual.py</code></p><pre><code># Layer norm and a residual add, written the way SmolML writes things: plain
+<div class="blk-w" data-b="code-layernorm-residual:1"><div class="code"><p class="codehead"><code>12-encoder/layernorm_residual.py</code></p><pre><code># Layer normalization and residual addition, written the way SmolML writes things: plain
 # Python, no libraries. This one is ours; SmolML has no layer norm.
 import math, sys
 sys.path.insert(0, &quot;..&quot;)
@@ -49,5 +49,5 @@ residual stack, d output / d input = 2.5937</code></pre></div></div>
 <p>See also <a href="layer-norm.html">the statistics of one row</a>, <a href="residual-connection.html">the derivative of a residual block</a>, <a href="encoder-block.html">the block that returns its own shape</a>.</p>
 <details class="prov"><summary>Sources (1)</summary><ul><li><code>extract/10-architectures/author/411__week12_encoder__lecture.md</code> § Three things attention cannot do alone</li></ul></details>
 </footer>
-<nav class="steps" aria-label="reading"><a class="step" href="encoder-block.html"><small>Previous</small>The block, and the order inside it</a><a class="step" href="motif-order-task.html"><small>Next</small>A task with two motifs</a></nav></main>
+<nav class="steps" aria-label="reading"><a class="step" href="encoder-block.html"><small>Previous</small>The encoder block</a><a class="step" href="motif-order-task.html"><small>Next</small>Motif-order task</a></nav></main>
 </body></html>

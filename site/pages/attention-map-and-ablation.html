@@ -3,26 +3,26 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Reading the map · CSC 411</title>
+<title>Attention maps and ablation · CSC 411</title>
 <link rel="stylesheet" href="../figures/fonts/fonts.css">
 <link rel="stylesheet" href="../style/book.css">
 </head><body>
 <header class="top"><nav><span class="crumbs"><a href="../index.html">CSC 411</a> <span class="sep">/</span> architectures</span></nav></header>
 <main>
-<h1>Reading the map</h1>
+<h1>Attention maps and ablation</h1>
 <p class="kind">experiment · <code>(n, n) → ()</code></p>
 <div class="blk-w" data-b="attention-map-and-ablation:0"><div class="row"><p class="lead">Entry <code>(i, j)</code> is the share of position <code>i</code>'s mixing drawn from position <code>j</code>.</p></div></div>
 <div class="row"><p data-b="attention-map-and-ablation:1">For one head the attention matrix is forty-eight by forty-eight, and each row is a probability distribution summing to one.</p></div>
 <div class="row"><p data-b="attention-map-and-ablation:2">Summing the weight received by the six motif positions and comparing it with the weight received by the filler positions turns an impression into a quantity; restricting to rows inside one motif and columns inside the other asks directly whether the two motifs are in contact.</p></div>
 <div class="row"><p data-b="attention-map-and-ablation:3">Make residue 3 an exact copy of residue 1, so <code>X[2]</code> becomes <code>X[0]</code>.</p></div>
 <div class="row"><p data-b="attention-map-and-ablation:4">The stronger test is intervention: zero the weights from one motif's rows to the other motif's columns, rerun, and see whether the prediction changes.</p></div>
-<div class="row"><p data-b="attention-map-and-ablation:5">Reading the map.</p></div>
+<div class="row"><p data-b="attention-map-and-ablation:5">Attention maps and ablation.</p></div>
 <div class="row"><p data-b="attention-map-and-ablation:6">What the map cannot do is stand as an explanation.</p></div>
 <div class="row"><p data-b="attention-map-and-ablation:7"></p><aside class="margin"><div class="sn">the map of one head is <a href="attention-heads.html">several heads</a>; the map of one task is <a href="motif-order-task.html">the motif order task</a>; the arithmetic behind it is <a href="attention.html">a weighted average of every value</a></div></aside></div>
 <footer class="pagefoot">
 <p>Appears in architectures.</p>
 <p>See also <a href="attention.html">a weighted average of every value</a>, <a href="attention-heads.html">several heads</a>, <a href="motif-order-task.html">the motif order task</a>.</p>
-<details class="prov"><summary>Sources (2)</summary><ul><li><code>extract/10-architectures/author/411__week12_encoder__lecture.md</code> § Reading the map</li><li><code>extract/10-architectures/author/411__week12_encoder__lab.md</code> § 6 · Change one input, read the map</li></ul></details>
+<details class="prov"><summary>Sources (2)</summary><ul><li><code>extract/10-architectures/author/411__week12_encoder__lecture.md</code> § Attention maps and ablation</li><li><code>extract/10-architectures/author/411__week12_encoder__lab.md</code> § 6 · Change one input, read the map</li></ul></details>
 </footer>
-<nav class="steps" aria-label="reading"><a class="step" href="motif-order-task.html"><small>Previous</small>A task with two motifs</a></nav></main>
+<nav class="steps" aria-label="reading"><a class="step" href="motif-order-task.html"><small>Previous</small>Motif-order task</a></nav></main>
 </body></html>
