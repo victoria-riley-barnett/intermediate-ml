@@ -3,16 +3,16 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Scaled dot product · CSC 411</title>
+<title>Similarity as a dot product · CSC 411</title>
 <link rel="stylesheet" href="../figures/fonts/fonts.css">
 <link rel="stylesheet" href="../style/book.css">
 </head><body>
 <header class="top"><nav><span class="crumbs"><a href="../index.html">CSC 411</a> <span class="sep">/</span> architectures</span></nav></header>
 <main>
-<h1>Scaled dot product</h1>
+<h1>Similarity as a dot product</h1>
 <p class="kind">equation · <code>(n, d_k) @ (n, d_k)ᵀ → (n, n)</code></p>
 <figure class="plate" id="fig-eq-scaled-dot-product"><a class="art" href="../figures/eq-scaled-dot-product.html" title="Open full size"><svg class="plate" focusable="false" viewBox="0 0 1280 784" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="eq-scaled-dot-product--eq-scaled-dot-product-title eq-scaled-dot-product--eq-scaled-dot-product-desc">
-        <title id="eq-scaled-dot-product--eq-scaled-dot-product-title">Scaled dot product</title>
+        <title id="eq-scaled-dot-product--eq-scaled-dot-product-title">Similarity as a dot product</title>
         <desc id="eq-scaled-dot-product--eq-scaled-dot-product-desc">The scaled dot product: A = softmax(q K transpose over the square root of d) times V, worked on one query against three keys of width four. The query is (1, 2, 1, 1); the keys are k1 = (1, 1, -1, -1), k2 = (1, 1, 1, -1), k3 = (1, 1, 1, 1). Each score is a dot product of four terms, written term by term: 1 times 1 plus 2 times 1 plus 1 times minus 1 plus 1 times minus 1, which is 1, for key 1; 1 times 1 plus 2 times 1 plus 1 times 1 plus 1 times minus 1, which is 3, for key 2; 1 times 1 plus 2 times 1 plus 1 times 1 plus 1 times 1, which is 5, for key 3. The values are v1 = (1, 0, 2, 0), v2 = (0, 2, 0, 1), v3 = (2, 0, 0, 1). The width is d = 4, so the divisor is √4 = 2 and the divided scores are (0.5, 1.5, 2.5): the same three keys in the same order, because dividing by a positive number cannot reorder them. The scores as summed give weights (0.016, 0.117, 0.867); the divided scores give (0.090, 0.245, 0.665). Their entropy, minus the sum of p ln p, is 0.441 for the summed scores and 0.833 for the divided ones, where a row that put a third of the weight on each key would be ln 3 = 1.099: the ranking is unchanged and the row is flatter. The layer uses the divided weights, so the output row is 0.090 times (1, 0, 2, 0) plus 0.245 times (0, 2, 0, 1) plus 0.665 times (2, 0, 0, 1), which is (1.42, 0.49, 0.18, 0.91). Weights are printed to three decimals, the divided scores and the output components are exact at one and two decimals; the sums on the page are sums of the printed digits. The division is dimensional rather than empirical: over d independent entries of unit variance the dot product's mean square is exactly d, so its typical size is the square root of d and the divided score's typical size is one whatever the width. Nothing here is a claim about accuracy, and no training result is drawn.</desc>
         <rect width="100%" height="100%" fill="#f5f5f5"/>
         <text x="120" y="124" font-size="30" font-family="'Geist Mono', ui-monospace, monospace" fill="#2d3142"><tspan fill="#bf4520" dy="0">A</tspan><tspan dy="0"> = softmax(q K</tspan><tspan font-size="19" dy="-11">T</tspan><tspan dy="11"> / √d) · V</tspan></text>
@@ -105,7 +105,7 @@
         <text x="120" y="692" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" fill="#2d3142"><tspan dy="0">A = </tspan><tspan dy="0">0.090·(1, 0, 2, 0) + 0.245·(0, 2, 0, 1) + 0.665·(2, 0, 0, 1)</tspan></text>
         <text x="120" y="716" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" fill="#2d3142"><tspan dy="0">  = (</tspan><tspan dy="0">0.090+0.000+1.330, 0.000+0.490+0.000, 0.180+0.000+0.000, 0.000+0.245+0.665</tspan><tspan dy="0">) = </tspan><tspan fill="#bf4520" dy="0">(1.42, 0.49, 0.18, 0.91)</tspan></text>
         <text x="120" y="752" font-size="13" font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75"><tspan dy="0">d independent unit-variance terms make q·k of typical size √d, so ÷√d fixes the scale at 1 for every width</tspan></text>
-      </svg></a><figcaption><span class="eb">Attention</span> <span class="ft">Scaled dot product</span> <a class="full" href="../figures/eq-scaled-dot-product.html">Full size</a></figcaption></figure>
+      </svg></a><figcaption><span class="eb">Attention</span> <span class="ft">Similarity as a dot product</span> <a class="full" href="../figures/eq-scaled-dot-product.html">Full size</a></figcaption></figure>
 <div class="blk-w" data-b="scaled-dot-product:0"><div class="row"><p class="lead">Dividing by sqrt(width) holds the spread roughly fixed as the width grows, which keeps the softmax in the range where it still passes gradient.</p></div></div>
 <div class="row"><p data-b="scaled-dot-product:1">The scale is now a property of the initialization and the data rather than the layer width, so the same learning rate and the same softmax behaviour hold as the model widens.</p></div>
 <div class="row"><p data-b="scaled-dot-product:2">A softmax behaves very differently for small and large input spread. In a row of two, a lead of <code>c</code> gives the leader <code>e^c/(e^c+1)</code> — about 73% at <code>c=1</code> and 99% at <code>c=5</code>; with more entries the concentration is sharper still.</p></div>
@@ -117,5 +117,5 @@
 <p>Linked from <a href="attention.html">a weighted average of every value</a>.</p>
 <details class="prov"><summary>Sources (2)</summary><ul><li><code>extract/09-positions/author/411__week11_attention__lab.md</code> § 4. Step 3a: divide by the root of the width</li><li><code>extract/09-positions/author/411__week11_attention__lecture.md</code> § Why the scores are divided by the square root of the width</li></ul></details>
 </footer>
-<nav class="steps" aria-label="reading"><a class="step" href="queries-keys-values.html"><small>Previous</small>Three roles</a><a class="step" href="softmax.html"><small>Next</small>Softmax</a></nav></main>
+<nav class="steps" aria-label="reading"><a class="step" href="queries-keys-values.html"><small>Previous</small>Queries, keys, and values</a><a class="step" href="softmax.html"><small>Next</small>Scale, then turn scores into shares</a></nav></main>
 </body></html>

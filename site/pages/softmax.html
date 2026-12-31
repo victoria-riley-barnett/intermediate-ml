@@ -3,17 +3,17 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Softmax · CSC 411</title>
+<title>Scale, then turn scores into shares · CSC 411</title>
 <link rel="stylesheet" href="../figures/fonts/fonts.css">
 <link rel="stylesheet" href="../style/book.css">
 </head><body>
 <header class="top"><nav><span class="crumbs"><a href="../index.html">CSC 411</a> <span class="sep">/</span> architectures</span></nav></header>
 <main>
-<h1>Softmax</h1>
+<h1>Scale, then turn scores into shares</h1>
 <p class="kind">equation · <code>(K,) logits → (K,) probabilities in [0, 1] that sum to 1</code></p>
 <figure class="plate" id="fig-eq-softmax"><a class="art" href="../figures/eq-softmax.html" title="Open full size"><svg class="plate" focusable="false" viewBox="0 0 1280 632" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="eq-softmax--softmax-title eq-softmax--softmax-desc">
-        <title id="eq-softmax--softmax-title">Softmax</title>
-        <desc id="eq-softmax--softmax-desc">Softmax, p i equals e to the z i divided by the sum over j of e to the z j. Five symbols are defined: p i one probability, z i one score, e the base 2.718, the sum over j, and the two indices i and j. Worked on three scores 0, 1 and 2: the exponentials are 1.000, 2.718 and 7.389, they add to 11.107, and dividing each by 11.107 gives 0.090, 0.245 and 0.665, which add to 1.000. e to the z overflows to infinity, and infinity over infinity is not a number, so the largest score is subtracted first.</desc>
+        <title id="eq-softmax--softmax-title">Scale, then turn scores into shares</title>
+        <desc id="eq-softmax--softmax-desc">Scale, then turn scores into shares, p i equals e to the z i divided by the sum over j of e to the z j. Five symbols are defined: p i one probability, z i one score, e the base 2.718, the sum over j, and the two indices i and j. Worked on three scores 0, 1 and 2: the exponentials are 1.000, 2.718 and 7.389, they add to 11.107, and dividing each by 11.107 gives 0.090, 0.245 and 0.665, which add to 1.000. e to the z overflows to infinity, and infinity over infinity is not a number, so the largest score is subtracted first.</desc>
         <rect width="100%" height="100%" fill="#f5f5f5"/>
                 <text x="120" y="124" font-size="30" font-family="'Geist Mono', ui-monospace, monospace" fill="#2d3142"><tspan fill="#bf4520">p</tspan><tspan font-size="19" dy="7" fill="#bf4520">i</tspan><tspan dy="-7"> = </tspan>e<tspan font-size="20" dy="-11">z</tspan><tspan font-size="16" dy="5">i</tspan><tspan font-size="30" dy="6"></tspan> / Σ<tspan font-size="19" dy="7">j</tspan><tspan dy="-7"> </tspan>e<tspan font-size="20" dy="-11">z</tspan><tspan font-size="16" dy="5">j</tspan><tspan font-size="30" dy="6"></tspan></text>
         <text x="120" y="152" font-size="13" font-family="'Geist', system-ui, sans-serif" fill="#5a6580">i is held fixed; j runs over every entry in the sum</text>
@@ -71,8 +71,8 @@
         <text x="640" y="510" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" fill="#2d3142">p<tspan font-size="8" dy="4">3</tspan><tspan font-size="12" dy="-4"></tspan> = 7.389 / 11.107 = 0.66524</text>
         <text x="640" y="542" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" fill="#2d3142" font-weight="500">p<tspan font-size="8" dy="4">1</tspan><tspan font-size="12" dy="-4"></tspan> + p<tspan font-size="8" dy="4">2</tspan><tspan font-size="12" dy="-4"></tspan> + p<tspan font-size="8" dy="4">3</tspan><tspan font-size="12" dy="-4"></tspan> = 0.090 + 0.245 + 0.665 = 1.000</text>
         <text x="120" y="586" font-size="13" font-family="'Geist Mono', ui-monospace, monospace" fill="#2d3142">but e<tspan font-size="9" dy="-5">z</tspan><tspan font-size="7" dy="2">i</tspan><tspan font-size="13" dy="3"></tspan> overflows to inf, and inf/inf = nan — so subtract the max first</text>
-      </svg></a><figcaption><span class="eb">Core equation · classification</span> <span class="ft">Softmax</span> <a class="full" href="../figures/eq-softmax.html">Full size</a></figcaption></figure>
-<div class="blk-w" data-b="softmax:0"><div class="row"><p class="lead"><strong>Softmax</strong> turns a vector of arbitrary scores into a distribution.</p></div></div>
+      </svg></a><figcaption><span class="eb">Core equation · classification</span> <span class="ft">Scale, then turn scores into shares</span> <a class="full" href="../figures/eq-softmax.html">Full size</a></figcaption></figure>
+<div class="blk-w" data-b="softmax:0"><div class="row"><p class="lead"><strong>Scale, then turn scores into shares</strong> turns a vector of arbitrary scores into a distribution.</p></div></div>
 <div class="row"><p data-b="softmax:1"><strong>Exponentiate.</strong> <code>exp</code> of any real number is positive. This removes the sign.</p></div>
 <div class="row"><p data-b="softmax:2"><strong>Divide by the total.</strong> Adding up the exponentials gives the denominator. Dividing by it forces the <code>K</code> entries to sum to 1.</p></div>
 <div class="row"><p data-b="softmax:3">The spread of the logits controls how confident the distribution looks.</p></div>
@@ -85,5 +85,5 @@
 <p>Linked from <a href="attention.html">a weighted average of every value</a>, <a href="encoder-block.html">the block that returns its own shape</a>.</p>
 <details class="prov"><summary>Sources (4)</summary><ul><li><code>extract/07-categories/author/411__week06_multiclass__lecture.md</code> § Exponentiate, then divide by the total</li><li><code>extract/07-categories/author/411__week06_multiclass__lecture.md</code> § The distribution is not a promise</li><li><code>extract/07-categories/author/411__week06_multiclass__lecture.md</code> § The running example, as a distribution</li><li><code>extract/07-categories/author/411__week06_multiclass__lecture.md</code> § Large scores, and how not to blow up</li></ul></details>
 </footer>
-<nav class="steps" aria-label="reading"><a class="step" href="scaled-dot-product.html"><small>Previous</small>Scaled dot product</a><a class="step" href="attention.html"><small>Next</small>A weighted average of every value</a></nav></main>
+<nav class="steps" aria-label="reading"><a class="step" href="scaled-dot-product.html"><small>Previous</small>Similarity as a dot product</a><a class="step" href="attention.html"><small>Next</small>A weighted average over positions</a></nav></main>
 </body></html>

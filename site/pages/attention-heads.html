@@ -3,16 +3,16 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Several heads · CSC 411</title>
+<title>Several comparisons at once · CSC 411</title>
 <link rel="stylesheet" href="../figures/fonts/fonts.css">
 <link rel="stylesheet" href="../style/book.css">
 </head><body>
 <header class="top"><nav><span class="crumbs"><a href="../index.html">CSC 411</a> <span class="sep">/</span> architectures</span></nav></header>
 <main>
-<h1>Several heads</h1>
+<h1>Several comparisons at once</h1>
 <p class="kind">concept · <code>(n, d) → h × (n, d/h) → (n, d)</code></p>
 <div class="blk-w" data-b="attention-heads:0"><div class="row"><p class="lead">Heads divide the width rather than multiply the cost: <code>h</code> heads of width <code>d/h</code> cost the same as one head of width <code>d</code>.</p></div></div>
-<div class="row"><p data-b="attention-heads:1">One set of shares can track one relation. Several heads of width d/h run that many relations in parallel, each with its own projections, and the concatenated results are projected back to width d.</p></div>
+<div class="row"><p data-b="attention-heads:1">One set of shares can track one relation. Several comparisons at once of width d/h run that many relations in parallel, each with its own projections, and the concatenated results are projected back to width d.</p></div>
 <div class="row"><p data-b="attention-heads:2">What several heads buy is separate subspaces.</p></div>
 <div class="row"><p data-b="attention-heads:3">The output shape must match the input shape, so a block of this kind can be stacked.</p></div>
 <div class="row"><p data-b="attention-heads:4">Different relations in a sequence — a residue and its catalytic partner, a position and its immediate neighbour, a motif and its reverse copy — are different comparisons, and a single bilinear form forced to serve all of them lands on a compromise.</p></div>
@@ -22,5 +22,5 @@
 <p>Linked from <a href="attention.html">a weighted average of every value</a>, <a href="attention-map-and-ablation.html">the map proposes; the ablation decides</a>.</p>
 <details class="prov"><summary>Sources (2)</summary><ul><li><code>extract/09-positions/author/411__week11_attention__lecture.md</code> § Several comparisons at once</li><li><code>extract/09-positions/author/411__week11_attention__lab.md</code> § 5. Step 3b: several heads</li></ul></details>
 </footer>
-<nav class="steps" aria-label="reading"><a class="step" href="attention.html"><small>Previous</small>A weighted average of every value</a><a class="step" href="code-one-head.html"><small>Next</small>One head</a></nav></main>
+<nav class="steps" aria-label="reading"><a class="step" href="attention.html"><small>Previous</small>A weighted average over positions</a><a class="step" href="code-one-head.html"><small>Next</small>The whole head as one function</a></nav></main>
 </body></html>

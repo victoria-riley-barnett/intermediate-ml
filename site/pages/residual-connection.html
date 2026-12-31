@@ -3,13 +3,13 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>The derivative of a residual block · CSC 411</title>
+<title>A residual connection · CSC 411</title>
 <link rel="stylesheet" href="../figures/fonts/fonts.css">
 <link rel="stylesheet" href="../style/book.css">
 </head><body>
 <header class="top"><nav><span class="crumbs"><a href="../index.html">CSC 411</a> <span class="sep">/</span> architectures</span></nav></header>
 <main>
-<h1>The derivative of a residual block</h1>
+<h1>A residual connection</h1>
 <p class="kind">equation · <code>(n, d) → (n, d)</code></p>
 <div class="blk-w" data-b="residual-connection:0"><div class="row"><p class="lead">A residual connection changes the block to <code>y = x + F(x)</code>.</p></div></div>
 <div class="blk-w" data-b="residual-connection:1"><figure class="plate" id="fig-eq-residual"><a class="art" href="../figures/eq-residual.html" title="Open full size"><svg class="plate" focusable="false" viewBox="0 0 1280 752" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="eq-residual--eq-residual-title eq-residual--eq-residual-desc">
@@ -100,5 +100,5 @@
 <p>Linked from every row adds a mechanism, <a href="encoder-block.html">the block that returns its own shape</a>, <a href="layer-norm.html">the statistics of one row</a>.</p>
 <details class="prov"><summary>Sources (1)</summary><ul><li><code>extract/10-architectures/author/411__week12_encoder__lecture.md</code> § Three things attention cannot do alone</li></ul></details>
 </footer>
-<nav class="steps" aria-label="reading"><a class="step" href="code-one-head.html"><small>Previous</small>One head</a><a class="step" href="layer-norm.html"><small>Next</small>The statistics of one row</a></nav></main>
+<nav class="steps" aria-label="reading"><a class="step" href="code-one-head.html"><small>Previous</small>The whole head as one function</a><a class="step" href="layer-norm.html"><small>Next</small>Normalisation pins the scale at every block</a></nav></main>
 </body></html>
