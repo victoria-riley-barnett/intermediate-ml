@@ -15,6 +15,7 @@ body { margin:0; background:var(--paper); color:var(--ink); font:1.075rem/1.62 '
 h1 { font:400 2.6rem/1.12 'Instrument Serif','Iowan Old Style',Georgia,serif; letter-spacing:-.01em; margin:1.5rem 0 .5rem; }
 h2 { font:400 1.6rem/1.2 'Instrument Serif','Iowan Old Style',Georgia,serif; margin:2.4rem 0 .6rem; }
 p.lede { font-size:1.2rem; color:var(--muted); }
+h3 { font:500 1.08rem/1.35 system-ui,sans-serif; letter-spacing:.01em; margin:1.8rem 0 .4rem; color:var(--ink); }
 p { color:var(--muted); }
 ul, ol { padding-left:1.25rem; margin:1rem 0; }
 li { margin:.55rem 0; }
@@ -41,13 +42,20 @@ li a:hover { color:var(--accent); }
 <h2>Reference pages</h2>
 <p>From tensors to the transformer encoder: what each piece represents, how it transforms what it receives, and the evidence that it works. Let every position consult every other, with shares computed from the content itself.</p>
 <!-- Only these 8 pages are public. Place new pages in site/pages/ and this list together; keep everything else out of the repo until ready. -->
+<h3>1. Attention</h3>
 <ol>
       <li><a href="pages/queries-keys-values.html">Queries, keys, and values</a></li>
       <li><a href="pages/scaled-dot-product.html">Scaled dot-product attention</a></li>
       <li><a href="pages/softmax.html">Softmax over keys</a></li>
+</ol>
+<h3>2. Three things attention cannot do alone</h3>
+<ol>
       <li><a href="pages/residual-connection.html">Residual connections</a></li>
       <li><a href="pages/layer-norm.html">Layer normalization</a></li>
       <li><a href="pages/feedforward-network.html">The feed-forward network</a></li>
+</ol>
+<h3>3. The Full Encoder</h3>
+<ol>
       <li><a href="pages/encoder-block.html">The encoder block</a></li>
       <li><a href="pages/code-layernorm-residual.html">Layer normalization and residual addition</a></li>
 </ol>
