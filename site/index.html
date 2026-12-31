@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSC 411: Intermediate Machine Learning</title>
-<meta name="description" content="Selected samples from CSC 411: Intermediate Machine Learning at San Francisco State University.">
+<meta name="description" content="Course materials for an interdisciplinary machine learning course at San Francisco State University.">
 <style>
 :root { --paper:#fbfbf9; --ink:#2d3142; --muted:#4f5d75; --rule:#e3e0d6; --accent:#bf4520; }
 * { box-sizing:border-box; }
@@ -16,29 +16,30 @@ h1 { font:400 2.6rem/1.12 'Instrument Serif','Iowan Old Style',Georgia,serif; le
 h2 { font:400 1.6rem/1.2 'Instrument Serif','Iowan Old Style',Georgia,serif; margin:2.4rem 0 .6rem; }
 p.lede { font-size:1.2rem; color:var(--muted); }
 p { color:var(--muted); }
-ul { list-style:none; padding:0; margin:1rem 0; }
+ul, ol { padding-left:1.25rem; margin:1rem 0; }
 li { margin:.55rem 0; }
 li a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:.18em; }
 li a:hover { color:var(--accent); }
-.small { font-size:.95rem; color:var(--muted); }
+.small { font-size:.95rem; }
 </style>
 </head>
 <body>
 <header class="masthead"><a href="https://vb4r.com/">Victoria Barnett</a> · CSC 411</header>
 <main class="page">
 <h1>Intermediate Machine Learning</h1>
-<p class="lede">Selected samples from CSC 411, a course I designed and teach at San Francisco State University for students from biology, biochemistry and chemistry. No calculus, linear algebra or machine learning is assumed.</p>
-<p>Every number in these notes is named, and the interactive pages run in the browser with nothing to install.</p>
+<p class="lede">Course materials for an interdisciplinary machine learning course I designed and teach at San Francisco State University, in the <a href="https://pinc.sfsu.edu/">Promoting Inclusivity in Computing</a> minor.</p>
+<p>The course takes students with no calculus, linear algebra, or machine learning background from matrix multiplication &amp; oop to a transformer encoder.</p>
 
-<h2>Interactive, in the browser</h2>
+<h2>Notebooks</h2>
+<p>Two pages from the course, worked through slowly. Every number is named, and every page runs in your browser: nothing to install, nothing to sign in to.</p>
 <ul>
-<li><a href="notebooks/encoder.html">One encoder block, small enough to read</a> — seven positions through a whole pre-norm encoder block, step by step. Change a weight and watch what moves.</li>
-<li><a href="notebooks/one-head.html">One attention head, by hand</a> — four words, one head: scores, shares and the mix of values.</li>
+<li><a href="notebooks/one-head.html">Slide X, worked through</a>. Four words, one attention head: scores, shares, and the mix of values, step by step.</li>
+<li><a href="notebooks/encoder.html">One encoder block, small enough to read</a>. Seven words through a whole pre-norm encoder block, every number named. Change a weight and watch what moves.</li>
 </ul>
-<p class="small"><a href="notebooks/index.html">Both notebooks, with notes</a></p>
+<p class="small"><a href="notebooks/index.html">Attention notebooks</a></p>
 
-<h2>Sample pages: attention and the encoder block</h2>
-<p>From the book I am writing for the course: the transformer encoder built one idea at a time, with the source sentence, the runnable cell and the number it claims.</p>
+<h2>Sample pages</h2>
+<p>From tensors to the transformer encoder: what each piece represents, how it transforms what it receives, and the evidence that it works. Let every position consult every other, with shares computed from the content itself.</p>
 <ol>
       <li><a href="pages/queries-keys-values.html">Three roles</a></li>
       <li><a href="pages/scaled-dot-product.html">Scaled dot product</a></li>
@@ -57,14 +58,12 @@ li a:hover { color:var(--accent); }
 
 <h2>Handout</h2>
 <ul>
-<li><a href="assets/architecture-day.pdf">Architecture day handout (PDF)</a></li>
+<li><a href="assets/architecture-day.pdf">Architecture day handout</a></li>
 </ul>
 
-<h2>Elsewhere</h2>
-<ul>
-<li><a href="https://vb4r.com/">vb4r.com</a> — writing and course announcements</li>
-<li><a href="https://github.com/victoria-riley-barnett/intermediate-ml">github.com/victoria-riley-barnett/intermediate-ml</a></li>
-</ul>
+<h2>Status</h2>
+<p>The full text and exercises are being prepared as a public book, which I plan to release under a permissive license.</p>
+<p>Course announcements and other writing: <a href="https://vb4r.com/">vb4r.com</a></p>
 </main>
 </body>
 </html>

@@ -1,15 +1,14 @@
 # CSC 411: Intermediate Machine Learning
+Course materials for an interdisciplinary machine learning course I designed and teach at San Francisco State University, in the [Promoting Inclusivity in Computing](https://pinc.sfsu.edu/) minor.
 
-Selected samples from CSC 411, the course I designed and teach at San Francisco State University for students from biology, biochemistry and chemistry, in the [Promoting Inclusivity in Computing](https://pinc.sfsu.edu/) minor.
+The course takes students with no calculus, linear algebra, or machine learning background from matrix multiplication & oop to a transformer encoder.
 
-Live site: <https://victoria-riley-barnett.github.io/intermediate-ml/>
+## Status
+The full text and exercises are being prepared as a public book, which I plan to release under a permissive license.
 
-The published site is plain static HTML in `site/` (no build step):
-
-- `site/notebooks/` — two interactive pages: one attention head and one pre-norm encoder block, worked through number by number in the browser
-- `site/pages/` — a sample from the course book: attention and the encoder block, with figures, code and sources
+The published samples are in `site/`, served at <https://victoria-riley-barnett.github.io/intermediate-ml/>:
+- `site/notebooks/` — the attention notebooks
+- `site/pages/` — pages on attention and the encoder block
 - `site/assets/architecture-day.pdf` — the architecture day handout
-
-The full book is still being written and is not released here yet.
 
 Course announcements and other writing: <https://vb4r.com/>
