@@ -41,21 +41,24 @@ li a:hover { color:var(--accent); }
 
 <h2>Reference pages</h2>
 <p>From tensors to the transformer encoder: what each piece represents, how it transforms what it receives, and the evidence that it works. Let every position consult every other, with shares computed from the content itself.</p>
-<!-- Only these 8 pages are public. Place new pages in site/pages/ and this list together; keep everything else out of the repo until ready. -->
-<h3>1. Attention</h3>
+<!-- Only these 11 pages are public. Place new pages in site/pages/ and this list together; keep everything else out of the repo until ready. -->
+<h3>1. Linear algebra and loss</h3>
+<ol>
+      <li><a href="pages/dot-product.html">Dot product</a></li>
+      <li><a href="pages/matrix-multiply.html">Matrix multiply</a></li>
+      <li><a href="pages/mean-squared-error.html">Mean squared error</a></li>
+</ol>
+<h3>2. Attention</h3>
 <ol>
       <li><a href="pages/queries-keys-values.html">Queries, keys, and values</a></li>
       <li><a href="pages/scaled-dot-product.html">Scaled dot-product attention</a></li>
       <li><a href="pages/softmax.html">Softmax over keys</a></li>
 </ol>
-<h3>2. Three things attention cannot do alone</h3>
+<h3>3. The Full Encoder</h3>
 <ol>
       <li><a href="pages/residual-connection.html">Residual connections</a></li>
       <li><a href="pages/layer-norm.html">Layer normalization</a></li>
       <li><a href="pages/feedforward-network.html">The feed-forward network</a></li>
-</ol>
-<h3>3. The Full Encoder</h3>
-<ol>
       <li><a href="pages/encoder-block.html">The encoder block</a></li>
       <li><a href="pages/code-layernorm-residual.html">Layer normalization and residual addition</a></li>
 </ol>

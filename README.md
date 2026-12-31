@@ -8,7 +8,7 @@ The full text and exercises are being prepared as a public book, which I plan to
 
 The published samples are in `site/`, served at <https://victoria-riley-barnett.github.io/intermediate-ml/>:
 - `site/notebooks/` — the attention notebooks
-- `site/pages/` — the 8 public reference pages, in three chapters: Attention; Three things attention cannot do alone; The Full Encoder
+- `site/pages/` — the 11 public reference pages, in three chapters: Linear algebra and loss; Attention; The Full Encoder
 - `site/assets/architecture-day.pdf` — the architecture day handout
 
 ## Placeholder for future pages
